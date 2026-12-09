@@ -1,0 +1,7 @@
+# Run the full study: nominal + Monte Carlo + sweeps for every stage, then write the report.
+int32 trials               # Monte Carlo trials per stage; -1 = use scenario value
+bool sweeps                # run limit-finding sweeps
+---
+bool success
+string report_path
+string weak_points_json

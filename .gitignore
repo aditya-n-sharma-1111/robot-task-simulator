@@ -1,0 +1,13 @@
+build/
+install/
+log/
+*_out*/
+rts_ursim/
+*.zip
+*.mp4
+*:Zone.Identifier
+*.enc
+*.stl
+*.step
+__pycache__/
+.pytest_cache/

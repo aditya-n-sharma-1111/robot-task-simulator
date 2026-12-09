@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>robot_task_sim</name>
+  <version>0.2.0</version>
+  <description>Robot manual-task simulation (cleaning, pin insertion, bolting) on IP-protected parts, with weak-point detection and hardware requirements reporting. MuJoCo physics, ROS 2 interface.</description>
+  <maintainer email="maintainer@example.com">robot_task_sim</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <!-- for ur_bridge (URSim / real UR5e). All come with `sudo apt install ros-humble-ur` -->
+  <exec_depend>control_msgs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+  <exec_depend>builtin_interfaces</exec_depend>
+  <!-- optional, not required to build: ur_robot_driver, ur_description (real UR5e meshes in RViz) -->
+  <!-- rviz2 optional: only for rviz:=true -->
+  <exec_depend>robot_task_sim_interfaces</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <!-- pip: mujoco trimesh cryptography (see requirements.txt) -->
+
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

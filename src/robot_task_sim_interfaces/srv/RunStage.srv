@@ -1,0 +1,13 @@
+# Run one task stage of the loaded scenario in the MuJoCo cell.
+string stage_name          # stage "name" from the scenario YAML
+string overrides_yaml      # optional YAML merged into the stage (params, tool_overrides, part features)
+float64 fixture_dx_mm      # true part offset from nominal (what the fixture got wrong)
+float64 fixture_dy_mm
+float64 fixture_dyaw_deg
+float64 belief_dx_mm       # where the robot THINKS the part is (vision); 0 = nominal
+float64 belief_dy_mm
+string csv_path            # optional: write the time-series log here
+---
+bool success
+float64 duration_s
+string result_json         # task result + spec metrics (joint torques, forces, collisions, ...)

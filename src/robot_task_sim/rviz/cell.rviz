@@ -1,0 +1,40 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.1
+      Plane Cell Count: 20
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Description Topic:
+        Value: /robot_description
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: false
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Cell parts
+      Enabled: true
+      Topic:
+        Value: /cell_markers
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Wrench
+      Name: Tool wrench
+      Enabled: true
+      Topic:
+        Value: /tool_wrench
+      Force Arrow Scale: 0.01
+  Global Options:
+    Fixed Frame: world
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.6
+      Focal Point: {X: 0.4, Y: 0, Z: 0.2}
+      Pitch: 0.5
+      Yaw: 0.8

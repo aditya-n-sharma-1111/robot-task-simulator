@@ -1,0 +1,6 @@
+mujoco>=3.2
+numpy
+pyyaml
+trimesh
+cryptography
+# optional: cascadio (STEP import), coacd (convex decomposition of concave parts), pytest

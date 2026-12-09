@@ -1,0 +1,96 @@
+# Example scenario: placeholder parts only (no customer CAD needed).
+# Swap a part to real geometry with:
+#   part: {source: mesh, path: /secure/parts/housing.stl.enc, encrypted: true, alias: housing_A,
+#          proxy: hull, pos: [...], features: {...}}
+name: example_cell_pre_and_post_assembly
+
+robot:                      # Universal Robots UR5e (kinematics, masses and limits from UR's ur_description)
+  name: ur5e
+  model: ur5e
+  rated_payload_kg: 5.0
+  rated_reach_m: 0.85
+  torque_limit: [150, 150, 150, 28, 28, 28]   # Nm: shoulder_pan, shoulder_lift, elbow, wrist_1, wrist_2, wrist_3
+  repeatability_mm: 0.03
+  base_pos: [0.0, 0.0, 0.0]  # robot base_link in the cell (parts are placed 0.5 m in front, +x)
+
+cell:
+  fixture_sigma_mm: 0.3      # 1-sigma part placement error in the fixture
+  fixture_sigma_yaw_deg: 0.1
+  localization: {type: none} # or {type: vision, sigma_mm: 0.08}
+  cycle_time_target_s: 90
+
+monte_carlo: {trials: 8, seed: 7}
+
+sweeps:
+  insertion_offset_mm: [0.0, 0.2, 0.4, 0.6, 1.0, 1.5, 2.0, 3.0]
+  bolting_torque_nm: [5, 10, 15, 20, 25, 30]
+  cleaning_pad_mm: [30, 40, 60]
+
+stages:
+  # ---------------- before assembly ----------------
+  - name: pre_clean_panel
+    phase: pre_assembly
+    task: cleaning
+    part:
+      source: placeholder
+      shape: panel
+      alias: cover_panel
+      pos: [0.50, 0.0, 0.0]
+      params: {size: [0.22, 0.16, 0.012]}
+      features:
+        clean_region: [[-0.11, 0.11, -0.08, 0.08, 0.012]]   # xmin xmax ymin ymax z_top (local)
+    params: {normal_force_n: 15, speed: 0.10, coverage_target: 0.95}
+
+  - name: pre_insert_pins
+    phase: pre_assembly
+    task: insertion
+    part:
+      source: placeholder
+      shape: pin_block
+      alias: base_block
+      pos: [0.50, 0.0, 0.0]
+      params: {clearance: 0.0006, peg_half: 0.008, depth: 0.03}
+      features:
+        holes: [[-0.06, 0.0, 0.05], [0.06, 0.0, 0.05]]
+    params: {strategy: compliant_search, depth: 0.022, f_max_part: 60}
+
+  # ---------------- assembly ----------------
+  - name: assy_bolt_flange
+    phase: assembly
+    task: bolting
+    part:
+      source: placeholder
+      shape: flange_plate
+      alias: flange
+      pos: [0.50, 0.0, 0.0]
+      features:
+        bolts: [[0.10, 0.06, 0.028], [-0.10, 0.06, 0.028], [-0.10, -0.06, 0.028], [0.10, -0.06, 0.028]]
+    params: {torque_nm: 20, axial_force_n: 40}
+
+  # ---------------- after assembly ----------------
+  - name: post_bolt_near_wall
+    phase: post_assembly
+    task: bolting
+    part:
+      source: placeholder
+      shape: flange_plate
+      alias: housing_assembled
+      pos: [0.50, 0.0, 0.0]
+      features:
+        bolts: [[0.10, 0.06, 0.028], [0.10, -0.06, 0.028]]
+        obstacles: [[0.125, 0.0, 0.005, 0.09, 0.08]]       # x y half_x half_y height (local)
+    params: {torque_nm: 12, axial_force_n: 40}
+
+  - name: post_clean_around_bosses
+    phase: post_assembly
+    task: cleaning
+    part:
+      source: placeholder
+      shape: panel
+      alias: housing_top
+      pos: [0.50, 0.0, 0.0]
+      params: {size: [0.22, 0.16, 0.012]}
+      features:
+        clean_region: [[-0.11, 0.11, -0.08, 0.08, 0.012]]
+        obstacles: [[0.04, 0.03, 0.012, 0.012, 0.05], [-0.05, -0.03, 0.015, 0.01, 0.04]]
+    params: {normal_force_n: 15, speed: 0.10, coverage_target: 0.95}
