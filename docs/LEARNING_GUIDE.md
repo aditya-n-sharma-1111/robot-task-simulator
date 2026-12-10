@@ -6,16 +6,58 @@ bottom. The approach that works best is a loop:
 > **run it → watch what happens → read the code that did it → change one small thing →
 > guess what will happen → run again and check your guess.**
 
-Each time round you understand one more piece. The rest of this guide gives you a map, a
-reading order, tools to "see inside", and exercises in order of difficulty.
+Each time round you understand one more piece. The rest of this guide gives you the words
+you'll meet, a map, a reading order, tools to "see inside", Git and Docker basics, and
+exercises in order of difficulty.
+
+**Start with the pictures.** Open [ARCHITECTURE.md](ARCHITECTURE.md) first: four diagrams of
+what runs, who talks to whom, the robot's frame tree and one simulation step. Keep it open
+while you read code; every file below is a box or an arrow in one of those pictures.
 
 ---
+
+## 0. Words you'll meet (plain-language glossary)
+
+**Robotics**
+* **Joint / link**: a link is a rigid piece of the arm; a joint is the motor between two links. The UR5e has 6 joints, so 6 numbers (angles, in radians) describe its pose.
+* **TCP (tool centre point)**: the tip of the tool, the point we want to put somewhere.
+* **Forward kinematics (FK)**: joint angles → where the TCP is. Easy, just geometry.
+* **Inverse kinematics (IK)**: where I want the TCP → which joint angles get it there. Harder; we solve it a little bit every millisecond.
+* **Frame / TF**: a coordinate system (an origin plus x, y, z axes). Every link has one. TF is ROS's way of keeping track of where each frame is.
+* **URDF**: an XML file describing the robot's links and joints, so ROS tools (RViz) can draw it.
+* **PID controller**: turns "how far off am I" into "how hard to push". P reacts to the error now, I to error that persists, D to how fast it's changing.
+* **Torque**: twisting force at a joint, in newton-metres (Nm). Each UR5e joint has a maximum (150 Nm big joints, 28 Nm wrist joints).
+* **Admittance / force control**: instead of "go to this position", "move until you feel 15 N". Used for wiping and pin insertion.
+* **Monte Carlo trials**: run the same task many times with small random part-position errors to see how often it still works.
+
+**ROS 2**
+* **Node**: one running program in the ROS system (e.g. `sim_node`).
+* **Topic**: a named stream of messages; anyone can publish, anyone can listen (e.g. `/joint_states`). Like a radio station.
+* **Service**: a request with one reply (e.g. `run_stage`). Like a phone call.
+* **Action**: a long job with progress and a final result (e.g. "follow this trajectory"). Like ordering food delivery with tracking.
+* **Parameter**: a setting of a node you can change at start-up (`-p stage:=pre_insert_pins`).
+* **Launch file**: a Python script that starts several nodes at once with their settings.
+* **Package / workspace / colcon**: a package is a folder of related code; a workspace (`~/rts_ws`) holds packages; `colcon build` builds them and `source install/setup.bash` tells your terminal where they are.
+
+**Tools**
+* **MuJoCo**: the physics engine that computes motion and contact forces.
+* **URSim**: Universal Robots' own controller software, run in Docker, that behaves like a real UR5e (without touching anything).
+* **Docker image / container**: an image is a packaged program with everything it needs; a container is a running copy of it.
+* **Git commit / push / pull**: a commit is a saved snapshot of your files; push sends commits to GitHub; pull brings GitHub's commits to your computer.
+* **Pull request (PR)**: a proposed set of changes on GitHub that you review and then merge.
 
 ## 1. Map: what each file does
 
 ```
 rts_ws/
+├─ README.md                      the front page on GitHub
+├─ LICENSE, .gitignore            licence; which files Git should never upload
+├─ Dockerfile                     recipe to run the whole study inside Docker
 ├─ docs/                          ← you are here
+│  ├─ ARCHITECTURE.md + diagrams/ pictures of how it all fits together. Read first.
+│  ├─ RUN_ON_WSL_HUMBLE.md        step-by-step install and run
+│  ├─ UR5E_RESULTS.md             what changed when the arm became a UR5e
+│  └─ example_report_ur5e.md      a full study report, to see what the output looks like
 └─ src/
    ├─ robot_task_sim_interfaces/  ROS "message definitions" package (CMake, generates code)
    │  └─ srv/RunStage.srv, RunStudy.srv   request/response formats of our two services
@@ -25,25 +67,25 @@ rts_ws/
       ├─ launch/                   "start these programs together with these settings"
       │  ├─ sim.launch.py          robot_state_publisher + sim_node (+ RViz)
       │  ├─ study.launch.py        sim.launch + study_manager
-      │  └─ ur_driver.launch.py    NEW: UR's official driver for URSim / real UR5e
+      │  └─ ur_driver.launch.py    UR's official driver for URSim / real UR5e
       ├─ robot_task_sim/           ROS nodes (the parts that talk on the ROS network)
       │  ├─ sim_node.py            owns the MuJoCo cell; service run_stage; publishes joint_states, tool_wrench…
       │  ├─ study_manager.py       calls run_stage many times (Monte Carlo, sweeps), writes the report
-      │  ├─ ur_bridge.py           NEW: sends a stage's motion to URSim/real UR5e (action client)
+      │  ├─ ur_bridge.py           sends a stage's motion to URSim/real UR5e (action client)
       │  └─ offline.py             command-line tools without ROS (run, urdf, urscript, encrypt)
       ├─ robotsim/                 the simulation itself: plain Python + MuJoCo, NO ROS
-      │  ├─ robot.py               CHANGED: the UR5e model (joints, masses, limits, collision shapes) + tools
-      │  ├─ urdf.py                CHANGED: same UR5e as URDF for ROS/RViz
-      │  ├─ sim.py                 CHANGED (2 lines): the Cell: builds MuJoCo model, IK, joint servo, logging
+      │  ├─ robot.py               the UR5e model (joints, masses, limits, collision shapes) + tools
+      │  ├─ urdf.py                same UR5e as URDF for ROS/RViz
+      │  ├─ sim.py                 the Cell: builds MuJoCo model, IK, joint servo, logging
       │  ├─ parts.py               workpieces: placeholder shapes, STL/STEP meshes, encryption
       │  ├─ tasks/common.py        force-control helpers used by all tasks
-      │  ├─ tasks/cleaning.py      CHANGED: wiping passes, coverage; force loop now tunable
+      │  ├─ tasks/cleaning.py      wiping passes, coverage; force loop now tunable
       │  ├─ tasks/insertion.py     pin insertion (blind vs spiral search)
       │  ├─ tasks/bolting.py       nutrunner: seat socket, tighten, torque reaction
       │  ├─ runner.py              runs one stage / the whole scenario
       │  ├─ metrics.py             numbers from a run (peak torque, clearance…), CSV logs
       │  ├─ report.py              turns all results into weak points + requirements (report.md)
-      │  └─ ur_program.py          NEW: MuJoCo motion → UR waypoints, URScript program, planned-vs-actual
+      │  └─ ur_program.py          MuJoCo motion → UR waypoints, URScript program, planned-vs-actual
       ├─ rviz/cell.rviz            what RViz shows
       └─ test/                     automatic checks (pytest); test/fakeros = tiny fake ROS for tests
 ```
@@ -54,6 +96,7 @@ separately.
 
 ## 2. Reading order (one evening each)
 
+0. `docs/ARCHITECTURE.md`: the four diagrams. Find each file below on them.
 1. `config/example_cell.yaml`: plain settings. Change a number, rerun, see the report change.
 2. `robotsim/runner.py` → `run_stage()`: the "story" of one stage, top to bottom.
 3. `robotsim/tasks/insertion.py`: a short task. Look for `cell.move_to`, `cell.step`.
@@ -93,6 +136,28 @@ rqt_graph                         # picture of who talks to whom
 ros2 run tf2_tools view_frames    # PDF of all coordinate frames (base_link → … → tcp)
 ```
 
+## 3b. Git and Docker: the few commands you need
+
+**Git** (run inside `~/rts_ws`)
+```bash
+git status                  # what changed since the last commit? (run this a lot)
+git pull                    # get the latest from GitHub (do this before you start working)
+git checkout -b my-change   # start a branch for a new piece of work
+git add path/to/file        # choose what goes into the next snapshot
+git commit -m "what and why"   # save the snapshot
+git push -u origin my-change   # send it to GitHub, then open a pull request there
+git log --oneline           # history of snapshots
+```
+Never `git add` customer CAD, keys or big output files; `.gitignore` already blocks the usual ones.
+
+**Docker** (only needed for URSim)
+```bash
+sudo service docker start   # start Docker after a Windows restart
+docker ps                   # what containers are running
+docker logs ursim           # what URSim printed
+docker stop ursim           # stop URSim
+```
+
 ## 4. Exercises (in order)
 
 1. **YAML**: set `normal_force_n: 25` for `pre_clean_panel`, rerun the study with `trials:=0 sweeps:=false`. What happens to the weak points?
@@ -105,7 +170,8 @@ ros2 run tf2_tools view_frames    # PDF of all coordinate frames (base_link → 
 7. **ROS**: add a parameter `max_force` to that node instead of the fixed 50.
 8. **Launch**: add your node to `sim.launch.py`.
 9. **URSim**: run `ur_bridge` with `time_scale:=2.0`, compare the two `*_compare.json` files.
-10. **Bigger**: make the cleaning stages pass on the UR5e by tuning `force_gain` / `force_filter` in the YAML. Explain in one sentence why it works.
+10. **Git**: do exercise 1 on a branch, commit it, push it and open a pull request on GitHub. Merge it yourself.
+11. **Bigger**: make the cleaning stages pass on the UR5e by tuning `force_gain` / `force_filter` in the YAML. Explain in one sentence why it works.
 
 ## 5. Learning resources (free)
 
