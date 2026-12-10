@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" width="1000" height="330" role="img" aria-label="study_manager calls the run_stage service on sim_node; sim_node steps the MuJoCo cell and publishes joint states and forces to robot_state_publisher and RViz; study_manager writes the report."><style>
+.b{fill:#f4f6f6;stroke:#14161a;stroke-width:1.2}.bt{fill:#f4f6f6;stroke:#0b5d63;stroke-width:1.6}
+.d{fill:none;stroke:#14161a;stroke-width:1.2;stroke-dasharray:5 4}.dt{fill:none;stroke:#0b5d63;stroke-width:1.4;stroke-dasharray:6 4}
+.l{fill:none;stroke:#14161a;stroke-width:1.4}.lt{fill:none;stroke:#0b5d63;stroke-width:1.8}
+.t{font:600 14px Inter,Helvetica,Arial,sans-serif;fill:#14161a}.s{font:12px Inter,Helvetica,Arial,sans-serif;fill:#5a6066}
+.a{font:12px Inter,Helvetica,Arial,sans-serif;fill:#14161a}.at{font:600 12px Inter,Helvetica,Arial,sans-serif;fill:#0b5d63}
+</style><rect width="1000" height="330" fill="#ffffff"/>
+<defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14161a"/></marker></defs>
+<rect class="b" x="30" y="40" width="180" height="60" rx="6"/><text class="t" x="120" y="66" text-anchor="middle">study_manager</text><text class="s" x="120" y="85" text-anchor="middle">trials, sweeps, analysis</text>
+<rect class="b" x="380" y="40" width="180" height="60" rx="6"/><text class="t" x="470" y="66" text-anchor="middle">sim_node</text><text class="s" x="470" y="85" text-anchor="middle">owns the work cell</text>
+<rect class="b" x="380" y="230" width="180" height="60" rx="6"/><text class="t" x="470" y="256" text-anchor="middle">MuJoCo cell</text><text class="s" x="470" y="275" text-anchor="middle">robotsim/ (UR5e + part)</text>
+<rect class="b" x="780" y="40" width="190" height="60" rx="6"/><text class="t" x="875" y="66" text-anchor="middle">robot_state_publisher</text><text class="s" x="875" y="85" text-anchor="middle">URDF from urdf.py</text>
+<rect class="b" x="780" y="230" width="190" height="60" rx="6"/><text class="t" x="875" y="256" text-anchor="middle">RViz</text><text class="s" x="875" y="275" text-anchor="middle">3D visualisation</text>
+<rect class="d" x="30" y="230" width="180" height="60" rx="6"/><text class="t" x="120" y="256" text-anchor="middle">report.md / .json</text><text class="s" x="120" y="275" text-anchor="middle">+ CSV logs</text>
+<path class="l" d="M210 60H376" marker-end="url(#m1)"/><text class="a" x="294" y="52" text-anchor="middle">run_stage request</text>
+<path class="l" d="M380 84H214" marker-end="url(#m1)"/><text class="a" x="294" y="102" text-anchor="middle">result (JSON)</text>
+<path class="l" d="M450 100V226" marker-end="url(#m1)"/><text class="a" x="440" y="168" text-anchor="end">step 1000×/s</text>
+<path class="l" d="M490 230V104" marker-end="url(#m1)"/><text class="a" x="500" y="168">q, torques, forces</text>
+<path class="l" d="M560 60H776" marker-end="url(#m1)"/><text class="a" x="668" y="52" text-anchor="middle">/joint_states</text>
+<path class="l" d="M875 100V226" marker-end="url(#m1)"/><text class="a" x="885" y="168">/tf</text>
+<path class="l" d="M560 84H720V255H776" marker-end="url(#m1)"/><text class="a" x="710" y="150" text-anchor="end">/tool_wrench</text><text class="a" x="710" y="166" text-anchor="end">/task_phase</text><text class="a" x="710" y="182" text-anchor="end">/cell_markers</text>
+<path class="l" d="M120 100V226" marker-end="url(#m1)"/><text class="a" x="130" y="168">writes</text>
+</svg>

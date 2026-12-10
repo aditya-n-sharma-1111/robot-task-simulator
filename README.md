@@ -27,6 +27,14 @@ because URSim has no contact physics.
 * [docs/UR5E_RESULTS.md](docs/UR5E_RESULTS.md): how the study results changed from the generic arm to the UR5e
 * [docs/LEARNING_GUIDE.md](docs/LEARNING_GUIDE.md): what every file does, reading order, exercises, how to learn ROS/Python/C++
 
+## How it works
+
+![ROS graph of a study run](docs/diagrams/1_study_ros_graph.svg)
+
+![URSim execution chain](docs/diagrams/2_ursim_chain.svg)
+
+More diagrams (frame tree, inner simulation loop) and notes: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Packages
 
 | Package | What it is |

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" width="1000" height="410" role="img" aria-label="ur_bridge simulates the stage in MuJoCo, sends the joint waypoints as an action goal to the UR driver, which commands the External Control program in the URSim Docker container; the driver sends joint states back."><style>
+.b{fill:#f4f6f6;stroke:#14161a;stroke-width:1.2}.bt{fill:#f4f6f6;stroke:#0b5d63;stroke-width:1.6}
+.d{fill:none;stroke:#14161a;stroke-width:1.2;stroke-dasharray:5 4}.dt{fill:none;stroke:#0b5d63;stroke-width:1.4;stroke-dasharray:6 4}
+.l{fill:none;stroke:#14161a;stroke-width:1.4}.lt{fill:none;stroke:#0b5d63;stroke-width:1.8}
+.t{font:600 14px Inter,Helvetica,Arial,sans-serif;fill:#14161a}.s{font:12px Inter,Helvetica,Arial,sans-serif;fill:#5a6066}
+.a{font:12px Inter,Helvetica,Arial,sans-serif;fill:#14161a}.at{font:600 12px Inter,Helvetica,Arial,sans-serif;fill:#0b5d63}
+</style><rect width="1000" height="410" fill="#ffffff"/>
+<defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14161a"/></marker><marker id="m2t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b5d63"/></marker></defs>
+<rect class="b" x="30" y="40" width="190" height="60" rx="6"/><text class="t" x="125" y="66" text-anchor="middle">ur_bridge</text><text class="s" x="125" y="85" text-anchor="middle">robot_task_sim/ur_bridge.py</text>
+<rect class="b" x="30" y="200" width="190" height="60" rx="6"/><text class="t" x="125" y="226" text-anchor="middle">MuJoCo plan</text><text class="s" x="125" y="245" text-anchor="middle">ur_program.plan_stage</text>
+<rect class="d" x="30" y="330" width="190" height="56" rx="6"/><text class="t" x="125" y="354" text-anchor="middle">rts_&lt;stage&gt;.script</text><text class="s" x="125" y="372" text-anchor="middle">plain UR program</text>
+<rect class="bt" x="350" y="40" width="220" height="60" rx="6"/><text class="t" x="460" y="66" text-anchor="middle">UR driver</text><text class="s" x="460" y="85" text-anchor="middle">scaled_joint_trajectory_controller</text>
+<rect class="b" x="350" y="330" width="220" height="56" rx="6"/><text class="t" x="460" y="354" text-anchor="middle">RViz</text><text class="s" x="460" y="372" text-anchor="middle">the driver's UR5e model</text>
+<rect class="dt" x="660" y="14" width="310" height="256" rx="10"/><text class="at" x="676" y="36">Docker container "ursim"</text><text class="s" x="676" y="54">192.168.56.101 · no contact physics</text>
+<rect class="bt" x="690" y="70" width="250" height="56" rx="6"/><text class="t" x="815" y="94" text-anchor="middle">UR controller + PolyScope</text><text class="s" x="815" y="112" text-anchor="middle">same software as a real UR5e</text>
+<rect class="bt" x="690" y="170" width="250" height="56" rx="6"/><text class="t" x="815" y="194" text-anchor="middle">External Control program</text><text class="s" x="815" y="212" text-anchor="middle">started with Play ▶</text>
+<rect class="b" x="690" y="330" width="250" height="56" rx="6"/><text class="t" x="815" y="354" text-anchor="middle">Windows browser</text><text class="s" x="815" y="372" text-anchor="middle">localhost:6080/vnc.html</text>
+<path class="l" d="M100 100V196" marker-end="url(#m2)"/><text class="a" x="92" y="152" text-anchor="end">simulate</text>
+<path class="l" d="M150 200V104" marker-end="url(#m2)"/><text class="a" x="160" y="152">waypoints</text>
+<path class="l" d="M125 260V326" marker-end="url(#m2)"/><text class="a" x="135" y="298">also saved as</text>
+<path class="lt" d="M220 60H346" marker-end="url(#m2t)"/><text class="at" x="284" y="52" text-anchor="middle">action goal</text>
+<path class="l" d="M350 84H224" marker-end="url(#m2)"/><text class="a" x="286" y="102" text-anchor="middle">/joint_states</text>
+<path class="lt" d="M570 92H625V198H686" marker-end="url(#m2t)"/><text class="at" x="617" y="160" text-anchor="end">commands</text>
+<path class="lt" d="M688 80H574" marker-end="url(#m2t)"/><text class="at" x="614" y="72" text-anchor="middle">robot state</text>
+<path class="l" d="M815 170V130" marker-end="url(#m2)"/><text class="a" x="825" y="154">runs on</text>
+<path class="l" d="M815 330V274" marker-end="url(#m2)"/><text class="a" x="825" y="306">shows its screen</text>
+<path class="l" d="M460 100V326" marker-end="url(#m2)"/><text class="a" x="470" y="215">/joint_states → /tf</text>
+</svg>

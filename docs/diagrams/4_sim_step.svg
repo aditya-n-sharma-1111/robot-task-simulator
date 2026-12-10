@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 175" width="1000" height="175" role="img" aria-label="Each simulation step: IK computes target joint angles, the joint servo turns the error into torques clipped to UR5e limits, mj_step advances physics, then the log records and publishes; repeated every millisecond."><style>
+.b{fill:#f4f6f6;stroke:#14161a;stroke-width:1.2}.bt{fill:#f4f6f6;stroke:#0b5d63;stroke-width:1.6}
+.d{fill:none;stroke:#14161a;stroke-width:1.2;stroke-dasharray:5 4}.dt{fill:none;stroke:#0b5d63;stroke-width:1.4;stroke-dasharray:6 4}
+.l{fill:none;stroke:#14161a;stroke-width:1.4}.lt{fill:none;stroke:#0b5d63;stroke-width:1.8}
+.t{font:600 14px Inter,Helvetica,Arial,sans-serif;fill:#14161a}.s{font:12px Inter,Helvetica,Arial,sans-serif;fill:#5a6066}
+.a{font:12px Inter,Helvetica,Arial,sans-serif;fill:#14161a}.at{font:600 12px Inter,Helvetica,Arial,sans-serif;fill:#0b5d63}
+</style><rect width="1000" height="175" fill="#ffffff"/>
+<defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14161a"/></marker></defs>
+<rect class="b" x="20" y="30" width="200" height="60" rx="6"/><text class="t" x="120" y="56" text-anchor="middle">IK</text><text class="s" x="120" y="75" text-anchor="middle">tool target → joint targets</text>
+<rect class="b" x="270" y="30" width="200" height="60" rx="6"/><text class="t" x="370" y="56" text-anchor="middle">Joint servo</text><text class="s" x="370" y="75" text-anchor="middle">PID → torque, clip 150/28 Nm</text>
+<rect class="b" x="520" y="30" width="200" height="60" rx="6"/><text class="t" x="620" y="56" text-anchor="middle">mj_step</text><text class="s" x="620" y="75" text-anchor="middle">physics + contacts, 1 ms</text>
+<rect class="b" x="770" y="30" width="200" height="60" rx="6"/><text class="t" x="870" y="56" text-anchor="middle">Log &amp; publish</text><text class="s" x="870" y="75" text-anchor="middle">every 5th step → topics</text>
+<path class="l" d="M220 60H266" marker-end="url(#m4)"/><path class="l" d="M470 60H516" marker-end="url(#m4)"/><path class="l" d="M720 60H766" marker-end="url(#m4)"/>
+<path class="l" d="M870 90V135H120V94" marker-end="url(#m4)"/><text class="a" x="495" y="156" text-anchor="middle">repeat: about 20,000 times for one stage</text>
+</svg>
