@@ -1,4 +1,16 @@
-# robot_task_sim on ROS 2 (UR5e + URSim)
+# robot-task-simulator: UR5e task simulation with MuJoCo + URSim
+
+![UR5e running a simulated cleaning task on URSim](docs/demo_ursim.gif)
+
+Simulates a Universal Robots UR5e doing cleaning, pin insertion and bolting on parts
+before and after assembly. MuJoCo computes contact forces, the study finds weak points
+(torque limits, reach, force control, tool access) and writes a hardware requirements report.
+The same motions then run on URSim, UR's controller simulator, through the official
+Universal_Robots_ROS2_Driver. Built with ROS 2 Humble, Python, MuJoCo and Docker.
+
+UR5e kinematics and inertia data from Universal Robots' ur_description (BSD-3-Clause).
+
+---
 
 A **Universal Robots UR5e** does cleaning, pin insertion and bolting on parts before and after assembly.
 The study finds the weak points and writes a hardware requirements report with a
@@ -66,7 +78,7 @@ Don't run `sim.launch.py` and the UR driver at the same time: both publish the s
 sudo apt install ros-humble-ros-base ros-humble-robot-state-publisher ros-humble-rviz2 python3-colcon-common-extensions
 sudo apt install ros-humble-ur ros-humble-ros2controlcli   # UR driver, UR5e meshes, URSim script
 pip install mujoco trimesh cryptography          # add --break-system-packages on Ubuntu 24.04
-mkdir -p ~/rts_ws && cd ~/rts_ws && unzip robot_task_sim_ros2_ur5e.zip   # gives src/ and docs/
+git clone https://github.com/aditya-n-sharma-1111/robot-task-simulator.git ~/rts_ws && cd ~/rts_ws
 source /opt/ros/humble/setup.bash
 colcon build && source install/setup.bash
 ```
@@ -126,3 +138,7 @@ and real-hardware drivers. Next steps on the ROS side:
 
 Rigid arm, soft contacts, convex-hull meshes, no thread/clamp model, coverage-based cleaning.
 See section 9 of the generated report.
+
+## License
+
+Apache 2.0, see [LICENSE](LICENSE). UR5e kinematic and inertia parameters come from Universal Robots' ur_description (BSD-3-Clause).
