@@ -25,7 +25,6 @@ because URSim has no contact physics.
 **Start here:**
 * [docs/RUN_ON_WSL_HUMBLE.md](docs/RUN_ON_WSL_HUMBLE.md): step-by-step: build, study, UR driver, Docker + URSim
 * [docs/UR5E_RESULTS.md](docs/UR5E_RESULTS.md): how the study results changed from the generic arm to the UR5e
-* [docs/LEARNING_GUIDE.md](docs/LEARNING_GUIDE.md): what every file does, reading order, exercises, how to learn ROS/Python/C++
 
 ## How it works
 

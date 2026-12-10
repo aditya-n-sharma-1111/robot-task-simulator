@@ -11,3 +11,4 @@ rts_ursim/
 *.step
 __pycache__/
 .pytest_cache/
+docs/LEARNING_GUIDE.md
