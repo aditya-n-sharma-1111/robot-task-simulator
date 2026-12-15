@@ -3,28 +3,50 @@
 ![UR5e running a simulated cleaning task on URSim](docs/demo_ursim.gif)
 
 Simulates a Universal Robots UR5e doing cleaning, pin insertion and bolting on parts
-before and after assembly. MuJoCo computes contact forces, the study finds weak points
+before and after assembly. MuJoCo computes contact forces; the study finds weak points
 (torque limits, reach, force control, tool access) and writes a hardware requirements report.
 The same motions then run on URSim, UR's controller simulator, through the official
 Universal_Robots_ROS2_Driver. Built with ROS 2 Humble, Python, MuJoCo and Docker.
 
-UR5e kinematics and inertia data from Universal Robots' ur_description (BSD-3-Clause).
+## Why
 
----
+Before a robot cell is bought, someone has to decide which arm, tools, sensors and fixtures a
+task needs. Today that is often found out on real hardware, late and at high cost. This project
+answers it in simulation first: run the customer's tasks, stress them with realistic fixture
+error, and turn the failures into hardware requirements. Customer part geometry stays local
+and can be encrypted (see [Customer IP](#customer-ip)).
 
-A **Universal Robots UR5e** does cleaning, pin insertion and bolting on parts before and after assembly.
-The study finds the weak points and writes a hardware requirements report with a
-real-world validation plan. Physics run in **MuJoCo**. Everything else is plain
-**ROS 2** (Humble on Ubuntu 22.04 / WSL, which is what we run; Jazzy works too).
+## Results at a glance
+
+Example cell (`config/example_cell.yaml`), UR5e, 1 nominal run + 8 Monte Carlo trials per stage, plus parameter sweeps.
+Full report: [docs/example_report_ur5e.md](docs/example_report_ur5e.md).
+
+| Stage | Task | Result | Main finding |
+|---|---|---|---|
+| pre_clean_panel | cleaning | fail | Coverage 98%, but contact force poorly regulated (σ 6.0 N on a 15 N target) |
+| pre_insert_pins | insertion | pass | Blind insertion tolerates only 0.4 mm offset; F/T compliant search needed (tolerates 1.0 mm) |
+| assy_bolt_flange | bolting | fail | Arm reacts only 15 Nm of the 20 Nm spec; reaction-arm nutrunner required |
+| post_bolt_near_wall | bolting | fail | Tool cannot reach the bolt; tool envelope must be ≤ 36 mm |
+| post_clean_around_bosses | cleaning | fail | Coverage 37% vs 95% target with a 60 mm pad; smaller tool or contour pass needed |
+
+The study flags 8 weak points on the UR5e: the 6 found with a generic cobot model, plus 2 new
+force-regulation findings caused by the UR5e's heavier effective mass at the tool
+(15.5 kg vs 8.6 kg). What changed and why: [docs/UR5E_RESULTS.md](docs/UR5E_RESULTS.md).
 
 The UR5e model uses UR's official kinematics, masses and limits (from `ur_description`), so the
-same joint angles drive **URSim** (UR's simulated controller, in Docker) and later a real UR5e
-through the official **Universal_Robots_ROS2_Driver**. MuJoCo stays for contact forces,
-because URSim has no contact physics.
+same joint angles drive **URSim** (in Docker) and later a real UR5e through the official
+**Universal_Robots_ROS2_Driver**. MuJoCo stays for contact forces, because URSim has no contact physics.
+Runs on ROS 2 Humble on Ubuntu 22.04 / WSL (which I use); Jazzy works too.
 
 **Start here:**
 * [docs/RUN_ON_WSL_HUMBLE.md](docs/RUN_ON_WSL_HUMBLE.md): step-by-step: build, study, UR driver, Docker + URSim
 * [docs/UR5E_RESULTS.md](docs/UR5E_RESULTS.md): how the study results changed from the generic arm to the UR5e
+
+## How this was built
+
+I prototyped this project with AI assistance (Claude Code). The idea, the task scenarios and
+the questions the study answers come from my work on industrial cobot platforms; Claude Code
+helped me write and refactor the code.
 
 ## How it works
 
